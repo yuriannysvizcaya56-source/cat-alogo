@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CATÁLOGO</title>
+  <style>
+    :root {
+      --fucsia: #e91e63;
+      --fucsia-oscuro: #c2185b;
+      --fucsia-suave: #fce4ec;
+      --fucsia-borde: #f8bbd0;
+      --blanco: #ffffff;
+      --fondo: #fff7fa;
+      --texto: #2b2126;
+      --texto-secundario: #6d5963;
+      --sombra: 0 8px 24px rgba(233, 30, 99, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--fondo);
+      color: var(--texto);
+      min-height: 100vh;
+    }
+
+    /* ENCABEZADO */
+    header {
+      background: linear-gradient(135deg, var(--fucsia) 0%, var(--fucsia-oscuro) 100%);
+      color: var(--blanco);
+      text-align: center;
+      padding: 2.2rem 1rem 2.6rem;
+      border-bottom-left-radius: 28px;
+      border-bottom-right-radius: 28px;
+      box-shadow: var(--sombra);
+    }
+
+    header h1 {
+      font-size: 2.3rem;
+      font-weight: 900;
+      letter-spacing: 4px;
+      margin-bottom: 0.5rem;
+      text-transform: uppercase;
+    }
+
+    header p {
+      font-size: 1rem;
+      max-width: 540px;
+      margin: 0 auto;
+      opacity: 0.96;
+      line-height: 1.45;
+    }
+
+    /* PANEL DE SECCIONES */
+    .panel-controles {
+      max-width: 1100px;
+      margin: -1.4rem auto 1.5rem;
+      padding: 0 1rem;
+    }
+
+    .caja-guia {
+      background: var(--blanco);
+      border: 2px solid var(--fucsia-borde);
+      border-radius: 20px;
+      padding: 1.2rem 1rem;
+      box-shadow: var(--sombra);
+      text-align: center;
+    }
+
+    .instruccion-secciones {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--fucsia-oscuro);
+      margin-bottom: 0.9rem;
+    }
+
+    .botones-secciones {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.6rem;
+      margin-bottom: 1rem;
+    }
+
+    .btn-seccion {
+      background-color: var(--blanco);
+      color: var(--fucsia);
+      border: 2px solid var(--fucsia);
+      padding: 0.6rem 1.2rem;
+      border-radius: 50px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .btn-seccion:hover {
+      background-color: var(--fucsia-suave);
+      transform: translateY(-2px);
+    }
+
+    .btn-seccion.activo {
+      background-color: var(--fucsia);
+      color: var(--blanco);
+      box-shadow: 0 4px 12px rgba(233, 30, 99, 0.35);
+    }
+
+    .buscador-contenedor {
+      max-width: 420px;
+      margin: 0 auto;
+    }
+
+    .buscador-contenedor input {
+      width: 100%;
+      padding: 0.65rem 1rem;
+      border-radius: 50px;
+      border: 1.5px solid var(--fucsia-borde);
+      background-color: var(--fondo);
+      color: var(--texto);
+      font-size: 0.92rem;
+      outline: none;
+      text-align: center;
+    }
+
+    .buscador-contenedor input:focus {
+      border-color: var(--fucsia);
+      background-color: var(--blanco);
+    }
+
+    /* INFO DE SECCIÓN ACTUAL */
+    .barra-estado {
+      max-width: 1100px;
+      margin: 0 auto 1rem;
+      padding: 0 1.2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .titulo-seccion-actual {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--fucsia-oscuro);
+    }
+
+    .contador-prendas {
+      background: var(--fucsia-suave);
+      color: var(--fucsia-oscuro);
+      padding: 0.3rem 0.85rem;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    /* CUADRÍCULA DE PRENDAS */
+    .galeria {
+      max-width: 1100px;
+      margin: 0 auto 3rem;
+      padding: 0 1rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 1.2rem;
+    }
+
+    .tarjeta {
+      background: var(--blanco);
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1.5px solid var(--fucsia-borde);
+      box-shadow: 0 4px 14px rgba(233, 30, 99, 0.08);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .tarjeta:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--sombra);
+    }
+
+    .imagen-caja {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      background-color: var(--fucsia-suave);
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .imagen-caja img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .tarjeta:hover .imagen-caja img {
+      transform: scale(1.04);
+    }
+
+    .etiqueta-categoria {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(233, 30, 99, 0.92);
+      color: var(--blanco);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.28rem 0.7rem;
+      border-radius: 50px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .codigo-prenda {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--fucsia-oscuro);
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 0.22rem 0.6rem;
+      border-radius: 8px;
+    }
+
+    .info-tarjeta {
+      padding: 0.95rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex-grow: 1;
+      gap: 0.75rem;
+    }
+
+    .nombre-prenda {
+      font-size: 0.93rem;
+      font-weight: 600;
+      color: var(--texto);
+      line-height: 1.35;
+    }
+
+    .btn-ver {
+      width: 100%;
+      background-color: var(--fucsia-suave);
+      color: var(--fucsia-oscuro);
+      border: 1.5px solid var(--fucsia-borde);
+      padding: 0.52rem;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-ver:hover {
+      background-color: var(--fucsia);
+      color: var(--blanco);
+      border-color: var(--fucsia);
+    }
+
+    /* MODAL VISTA AMPLIADA */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(35, 10, 22, 0.82);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+      padding: 1rem;
+    }
+
+    .modal.abierto {
+      display: flex;
+    }
+
+    .modal-contenido {
+      background: var(--blanco);
+      border-radius: 22px;
+      max-width: 460px;
+      width: 100%;
+      overflow: hidden;
+      border: 3px solid var(--fucsia);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
+      animation: aparecer 0.2s ease;
+    }
+
+    @keyframes aparecer {
+      from { transform: scale(0.92); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .modal-imagen {
+      width: 100%;
+      max-height: 65vh;
+      object-fit: contain;
+      background: var(--fucsia-suave);
+      display: block;
+    }
+
+    .modal-detalles {
+      padding: 1.1rem 1.2rem;
+      text-align: center;
+    }
+
+    .modal-badge {
+      display: inline-block;
+      background: var(--fucsia);
+      color: var(--blanco);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.25rem 0.8rem;
+      border-radius: 50px;
+      margin-bottom: 0.5rem;
+    }
+
+    .modal-titulo {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--texto);
+      margin-bottom: 0.9rem;
+    }
+
+    .btn-cerrar {
+      background: var(--fucsia);
+      color: var(--blanco);
+      border: none;
+      padding: 0.6rem 1.8rem;
+      border-radius: 50px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem 1rem;
+      background: var(--blanco);
+      border-top: 2px solid var(--fucsia-borde);
+      color: var(--texto-secundario);
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 480px) {
+      header h1 { font-size: 1.85rem; }
+      .galeria {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.75rem;
+      }
+      .info-tarjeta { padding: 0.7rem; }
+      .nombre-prenda { font-size: 0.84rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>CATÁLOGO</h1>
+    <p>Explora nuestra colección de ropa disponible para toda la familia.</p>
+  </header>
+
+  <section class="panel-controles">
+    <div class="caja-guia">
+      <p class="instruccion-secciones">✨ Presiona en el botón de la sección que quieras ver:</p>
+      <div class="botones-secciones" id="contenedorBotones">
+        <button class="btn-seccion activo" data-categoria="Todas">Todas las prendas</button>
+        <button class="btn-seccion" data-categoria="Damas">Damas</button>
+        <button class="btn-seccion" data-categoria="Caballeros">Caballeros</button>
+        <button class="btn-seccion" data-categoria="Niñas">Niñas</button>
+        <button class="btn-seccion" data-categoria="Niños">Niños</button>
+      </div>
+      <div class="buscador-contenedor">
+        <input type="text" id="buscador" placeholder="Buscar prenda (ej. jean, franela, pijama, conjunto)..." />
+      </div>
+    </div>
+  </section>
+
+  <div class="barra-estado">
+    <span class="titulo-seccion-actual" id="tituloSeccion">Mostrando: Todas las prendas</span>
+    <span class="contador-prendas" id="contadorPrendas">48 prendas</span>
+  </div>
+
+  <main class="galeria" id="galeria"></main>
+
+  <!-- Modal para ver foto completa -->
+  <div class="modal" id="modalPrenda">
+    <div class="modal-contenido">
+      <img src="" alt="Vista ampliada" class="modal-imagen" id="modalImg" />
+      <div class="modal-detalles">
+        <span class="modal-badge" id="modalCat"></span>
+        <h3 class="modal-titulo" id="modalTitulo"></h3>
+        <button class="btn-cerrar" id="btnCerrarModal">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    CATÁLOGO &bull; Colección Damas, Caballeros, Niñas y Niños
+  </footer>
+
+  <script>
+    const productos = [
+      // NIÑOS Y NIÑAS
+      { codigo: "INF-01", categoria: "Niños", nombre: "Conjunto Navideño Merry Christmas Snoopy (franela y pantalón)", archivo: "1001396922.jpg" },
+      { codigo: "INF-02", categoria: "Niñas", nombre: "Conjunto franela estampada y pantalón con lazos (varios modelos)", archivo: "1001396901.jpg" },
+      { codigo: "INF-03", categoria: "Niñas", nombre: "Franela lila Snoopy con estampado brillante", archivo: "1001396863.jpg" },
+      { codigo: "INF-04", categoria: "Niñas", nombre: "Conjunto 3 piezas Hello Kitty (franela fucsia, chaleco y jean)", archivo: "1001396881.jpg" },
+      { codigo: "INF-05", categoria: "Niñas", nombre: "Conjunto franela blanca K-Pop y pantalón negro de puntos", archivo: "1001396887.jpg" },
+      { codigo: "INF-06", categoria: "Niñas", nombre: "Franela amarilla pastel Minnie Mouse con corazones", archivo: "1001396856.jpg" },
+      { codigo: "INF-07", categoria: "Niñas", nombre: "Conjunto franela blanca estampada y pantalón lila con lazos", archivo: "1001396831.jpg" },
+      { codigo: "INF-08", categoria: "Niñas", nombre: "Jean azul claro con estampados de Minnie Mouse", archivo: "1001396824.jpg" },
+      { codigo: "INF-09", categoria: "Niños", nombre: "Jean azul lavado con rotos y desflecados", archivo: "1001396823.jpg" },
+      { codigo: "INF-10", categoria: "Niñas", nombre: "Short de jean nevado Minnie Mouse con lazos fucsias", archivo: "1001396822.jpg" },
+      { codigo: "INF-11", categoria: "Niñas", nombre: "Conjunto 3 piezas Hello Kitty (franela rosa, chaleco y jean)", archivo: "1001396821.jpg" },
+      { codigo: "INF-12", categoria: "Niñas", nombre: "Conjunto franela rosa Minnie Mouse y jean con estrellas", archivo: "1001396770.jpg" },
+      { codigo: "INF-13", categoria: "Niñas", nombre: "Conjunto franela blanca Hello Kitty cerezas y jean con parches", archivo: "1001396771.jpg" },
+
+      // CABALLEROS
+      { codigo: "CAB-01", categoria: "Caballeros", nombre: "Conjunto deportivo franela negra rayas blancas y jean gris", archivo: "1001396773.jpg" },
+      { codigo: "CAB-02", categoria: "Caballeros", nombre: "Conjunto franela celeste Tommy Hilfiger y pantalón negro", archivo: "1001396775.jpg" },
+      { codigo: "CAB-03", categoria: "Caballeros", nombre: "Conjunto camisa polo negra y jean azul con parches", archivo: "1001396780.jpg" },
+      { codigo: "CAB-04", categoria: "Caballeros", nombre: "Franelas estampadas (Timberland, Prada, Nike)", archivo: "1001396904.jpg" },
+      { codigo: "CAB-05", categoria: "Caballeros", nombre: "Franela beige Nike Just Do It", archivo: "1001396913.jpg" },
+      { codigo: "CAB-06", categoria: "Caballeros", nombre: "Franela gris claro silueta Jordan", archivo: "1001396914.jpg" },
+      { codigo: "CAB-07", categoria: "Caballeros", nombre: "Franela gris claro estampado trasero Jordan Flight", archivo: "1001396916.jpg" },
+      { codigo: "CAB-08", categoria: "Caballeros", nombre: "Franela negra detalle al pecho Time Never Stops", archivo: "1001396917.jpg" },
+      { codigo: "CAB-09", categoria: "Caballeros", nombre: "Franela negra estampado espalda Time Never Stops", archivo: "1001396918.jpg" },
+      { codigo: "CAB-10", categoria: "Caballeros", nombre: "Gorra roja con bordado blanco", archivo: "1001396902.jpg" },
+
+      // DAMAS
+      { codigo: "DAM-01", categoria: "Damas", nombre: "Pijama celeste Daisy Duck (top, pantalón y short) y más modelos", archivo: "1001396920.jpg" },
+      { codigo: "DAM-02", categoria: "Damas", nombre: "Suéter cárdigan gris con lazos celestes", archivo: "1001396923.jpg" },
+      { codigo: "DAM-03", categoria: "Damas", nombre: "Body manga larga blanco", archivo: "1001396897.jpg" },
+      { codigo: "DAM-04", categoria: "Damas", nombre: "Body manga larga blanco clásico", archivo: "1001396896.jpg" },
+      { codigo: "DAM-05", categoria: "Damas", nombre: "Conjunto 3 piezas celeste y blanco estilo Miu Miu", archivo: "1001396895.jpg" },
+      { codigo: "DAM-06", categoria: "Damas", nombre: "Conjunto 3 piezas negro y blanco estilo Miu Miu", archivo: "1001396890.jpg" },
+      { codigo: "DAM-07", categoria: "Damas", nombre: "Corsé top de encaje crema con brillos", archivo: "1001396889.jpg" },
+      { codigo: "DAM-08", categoria: "Damas", nombre: "Bralettes de encaje en varios colores", archivo: "1001396888.jpg" },
+      { codigo: "DAM-09", categoria: "Damas", nombre: "Jean azul claro con bordados de flores", archivo: "1001396828.jpg" },
+      { codigo: "DAM-10", categoria: "Damas", nombre: "Jean Wide Leg azul claro con brillos laterales", archivo: "1001396827.jpg" },
+      { codigo: "DAM-11", categoria: "Damas", nombre: "Jean Wide Leg con franjas laterales de encaje blanco", archivo: "1001396826.jpg" },
+      { codigo: "DAM-12", categoria: "Damas", nombre: "Jean corte Barrel azul claro con rotos suaves", archivo: "1001396820.jpg" },
+      { codigo: "DAM-13", categoria: "Damas", nombre: "Jean Slim Fit azul medio con rotos y llavero", archivo: "1001396811.jpg" },
+      { codigo: "DAM-14", categoria: "Damas", nombre: "Jean tubo azul claro cintura de 4 botones", archivo: "1001396809.jpg" },
+      { codigo: "DAM-15", categoria: "Damas", nombre: "Jean Slim Fit azul medio con rotos (varias tallas)", archivo: "1001396810.jpg" },
+      { codigo: "DAM-16", categoria: "Damas", nombre: "Jean azul lavado con estampado de puntitos blancos", archivo: "1001396808.jpg" },
+      { codigo: "DAM-17", categoria: "Damas", nombre: "Jean tubo azul lavado clásico", archivo: "1001396801.jpg" },
+      { codigo: "DAM-18", categoria: "Damas", nombre: "Jean tubo azul oscuro clásico", archivo: "1001396802.jpg" },
+      { codigo: "DAM-19", categoria: "Damas", nombre: "Jean azul claro con rotos", archivo: "1001396807.jpg" },
+      { codigo: "DAM-20", categoria: "Damas", nombre: "Jean tubo azul medio con ruedo desflecado", archivo: "1001396800.jpg" },
+      { codigo: "DAM-21", categoria: "Damas", nombre: "Jean Wide Leg azul claro con mini flores bordadas", archivo: "1001396769.jpg" },
+      { codigo: "DAM-22", categoria: "Damas", nombre: "Jean azul claro con bordados de mariposas y brillos", archivo: "1001396768.jpg" },
+      { codigo: "DAM-23", categoria: "Damas", nombre: "Jean azul lavado con flores bordadas en blanco", archivo: "1001396767.jpg" },
+      { codigo: "DAM-24", categoria: "Damas", nombre: "Jean azul claro con parche de mariposa en bota", archivo: "1001396741.jpg" },
+      { codigo: "DAM-25", categoria: "Damas", nombre: "Jean azul medio con flores bordadas", archivo: "1001396766.jpg" }
+    ];
+
+    const galeria = document.getElementById("galeria");
+    const tituloSeccion = document.getElementById("tituloSeccion");
+    const contadorPrendas = document.getElementById("contadorPrendas");
+    const buscador = document.getElementById("buscador");
+    const botones = document.querySelectorAll(".btn-seccion");
+
+    const modal = document.getElementById("modalPrenda");
+    const modalImg = document.getElementById("modalImg");
+    const modalCat = document.getElementById("modalCat");
+    const modalTitulo = document.getElementById("modalTitulo");
+    const btnCerrarModal = document.getElementById("btnCerrarModal");
+
+    let categoriaActiva = "Todas";
+
+    function renderizarGaleria() {
+      const textoBusqueda = buscador.value.toLowerCase().trim();
+      galeria.innerHTML = "";
+
+      const filtrados = productos.filter(item => {
+        const coincideCategoria = categoriaActiva === "Todas" || item.categoria === categoriaActiva;
+        const coincideTexto = item.nombre.toLowerCase().includes(textoBusqueda) || item.codigo.toLowerCase().includes(textoBusqueda);
+        return coincideCategoria && coincideTexto;
+      });
+
+      tituloSeccion.textContent = categoriaActiva === "Todas"
+        ? "Mostrando: Todas las prendas"
+        : `Sección: ${categoriaActiva}`;
+
+      contadorPrendas.textContent = `${filtrados.length} ${filtrados.length === 1 ? "prenda" : "prendas"}`;
+
+      if (filtrados.length === 0) {
+        galeria.innerHTML = `<p style="grid-column: 1 / -1; text-align: center; padding: 2rem; color: #6d5963;">No se encontraron prendas con esa búsqueda.</p>`;
+        return;
+      }
+
+      filtrados.forEach(item => {
+        const tarjeta = document.createElement("article");
+        tarjeta.className = "tarjeta";
+        tarjeta.innerHTML = `
+          <div class="imagen-caja" onclick="abrirModal('${item.archivo}', '${item.categoria}', '${item.nombre.replace(/'/g, "\\'")}', '${item.codigo}')">
+            <span class="etiqueta-categoria">${item.categoria}</span>
+            <span class="codigo-prenda">${item.codigo}</span>
+            <img src="img/${item.archivo}" alt="${item.nombre}" loading="lazy" />
+          </div>
+          <div class="info-tarjeta">
+            <h2 class="nombre-prenda">${item.nombre}</h2>
+            <button class="btn-ver" onclick="abrirModal('${item.archivo}', '${item.categoria}', '${item.nombre.replace(/'/g, "\\'")}', '${item.codigo}')">Ver prenda completa</button>
+          </div>
+        `;
+        galeria.appendChild(tarjeta);
+      });
+    }
+
+    botones.forEach(btn => {
+      btn.addEventListener("click", () => {
+        botones.forEach(b => b.classList.remove("activo"));
+        btn.classList.add("activo");
+        categoriaActiva = btn.getAttribute("data-categoria");
+        renderizarGaleria();
+      });
+    });
+
+    buscador.addEventListener("input", renderizarGaleria);
+
+    function abrirModal(archivo, categoria, nombre, codigo) {
+      modalImg.src = `img/${archivo}`;
+      modalCat.textContent = `${categoria} • ${codigo}`;
+      modalTitulo.textContent = nombre;
+      modal.classList.add("abierto");
+    }
+
+    btnCerrarModal.addEventListener("click", () => {
+      modal.classList.remove("abierto");
+    });
+
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) {
+        modal.classList.remove("abierto");
+      }
+    });
+
+    renderizarGaleria();
+  </script>
+</body>
+          </html>
+          
